@@ -1,0 +1,20 @@
+{
+    "DESIGN_NAME": "baseline_krstic",
+    "VERILOG_FILES": ["dir::../rtl/baseline_krstic.sv"],
+    "PDK": "sky130A",
+
+    "SYNTH_PARAMETERS": ["N=4"],
+    "SYNTH_STRATEGY": "DELAY 0",
+
+    "CLOCK_PERIOD": 20.0,
+    "CLOCK_PORT": null,
+    "CLOCK_NET": null,
+
+    "FP_SIZING": "relative",
+    "FP_CORE_UTIL": 40,
+    "PL_TARGET_DENSITY_PCT": 55,
+
+    "RUN_POST_CTS_RESIZER_TIMING": true,
+    "RUN_STP": true,
+    "RUN_IRDROP_REPORT": true
+}

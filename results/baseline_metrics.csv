@@ -1,0 +1,8 @@
+N,design,die_area_um2,cell_area_um2,cells,setup_ws_worst_ns,ws_worst_corner,delay_nom_tt_ns,delay_worst_ns,power_max_mW,power_max_corner,power_nom_tt_mW,drc_errors,lvs_errors
+4,baseline_krstic,4787.63,1148.6,180,8.11,max_ss_100C_1v60,1.86,3.64,0.061,max_ff_n40C_1v95,0.054,0,0
+5,baseline_krstic,5605.27,1527.72,226,7.32,max_ss_100C_1v60,2.16,4.43,0.083,max_ff_n40C_1v95,0.073,0,0
+6,baseline_krstic,6484.57,1729.16,265,7.03,max_ss_100C_1v60,2.31,4.72,0.103,max_ff_n40C_1v95,0.091,0,0
+7,baseline_krstic,7237.13,1960.63,322,6.62,max_ss_100C_1v60,2.52,5.13,0.112,max_ff_n40C_1v95,0.098,0,0
+8,baseline_krstic,8041.6,2189.6,362,6.0,max_ss_100C_1v60,2.89,5.75,0.131,max_ff_n40C_1v95,0.114,0,0
+9,baseline_krstic,9519.49,2715.1,435,5.77,max_ss_100C_1v60,2.9,5.98,0.166,max_ff_n40C_1v95,0.146,0,0
+10,baseline_krstic,10026.3,3134.26,469,5.51,max_ss_100C_1v60,3.19,6.24,0.197,max_ff_n40C_1v95,0.173,0,0
