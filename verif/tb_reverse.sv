@@ -1,6 +1,7 @@
 // Self-checking testbench for the digit-parallel reverse converters.
 //   SIGNED = 1: reverse_signed, forward partner forward_converter (signed input)
-//   SIGNED = 0: reverse_gallaher_unsigned, forward partner baseline_krstic
+//   SIGNED = 0: reverse_gallaher_unsigned (PIESTRAK = 0) or reverse_piestrak
+//               (PIESTRAK = 1), forward partner baseline_krstic
 //  Phase 1: golden residues from ref_model.py -> reverse -> expected X.
 //           Signed vectors (vectors/vec_n<N>.hex, {x, r-1, r0, r1}) cover the whole
 //           3n-bit word; words outside [-M/2, M/2-1] must come back as x +- M.
@@ -16,6 +17,7 @@
 module tb_reverse;
     parameter integer N = 4;
     parameter integer SIGNED = 1;
+    parameter integer PIESTRAK = 0;
     parameter integer SWEEP_MAX_N = 8;
     localparam integer WV = 7*N + 2;   // wide enough for both vector formats
     localparam integer MAXV = 1 << 22;
@@ -41,6 +43,10 @@ module tb_reverse;
             forward_converter #(.N(N)) fwd (.input_num(xin), .r0(f_r0), .r_minus1(f_rm1), .r1(f_r1));
             reverse_signed #(.N(N)) rev_rt (.r_minus1(f_rm1), .r0(f_r0), .r1(f_r1), .x(x_rt));
             reverse_signed #(.N(N)) rev_t  (.r_minus1(t_rm1), .r0(t_r0), .r1(t_r1), .x(x_t));
+        end else if (PIESTRAK) begin : g_p
+            baseline_krstic #(.N(N)) fwd (.input_num(xin), .r0(f_r0), .r_minus1(f_rm1), .r1(f_r1));
+            reverse_piestrak #(.N(N)) rev_rt (.r_minus1(f_rm1), .r0(f_r0), .r1(f_r1), .x(x_rt));
+            reverse_piestrak #(.N(N)) rev_t  (.r_minus1(t_rm1), .r0(t_r0), .r1(t_r1), .x(x_t));
         end else begin : g_u
             baseline_krstic #(.N(N)) fwd (.input_num(xin), .r0(f_r0), .r_minus1(f_rm1), .r1(f_r1));
             reverse_gallaher_unsigned #(.N(N)) rev_rt (.r_minus1(f_rm1), .r0(f_r0), .r1(f_r1), .x(x_rt));

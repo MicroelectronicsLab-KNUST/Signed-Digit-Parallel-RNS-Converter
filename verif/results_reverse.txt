@@ -1,109 +1,183 @@
 Verilator 5.028 2024-08-21 rev v5.028
 RTL: ../rtl/reverse_gallaher.sv  sha256: f9d8f56d858c826c200da5e316325440d42cd7b889c72de5dc0fd395851a2c48
+RTL: ../rtl/reverse_piestrak.sv  sha256: b3c0fba4a90458ed9581526b65174128497dbdbc6597dbf85f5b0f0498f92ec7
 RTL: ../rtl/forward_converter.sv  sha256: ea84b2d087a9e1b3769394861d7bbbe8496adcd5c1739d437d5cba0e9a8f7b3d
 RTL: ../rtl/baseline_krstic.sv  sha256: 8a32281f387439f43001affc45fb4206562f75955aa47887ec65cd9ccf833c5f
+--- N=4 SIGNED=1 PIESTRAK=0
 N=4 SIGNED=1 vectors: checked=4096 errors=0
 N=4 SIGNED=1 round trip done: total checked=8192 errors=0
 N=4 SIGNED=1 residue sweep done: total checked=12272 errors=0
 RESULT N=4 SIGNED=1 checked=12272 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 12us; walltime 0.014 s; speed 2.281 ms/s
-- Verilator: cpu 0.005 s on 1 threads; alloced 105 MB
+- Verilator: $finish at 12us; walltime 0.011 s; speed 1.928 ms/s
+- Verilator: cpu 0.006 s on 1 threads; alloced 105 MB
+--- N=5 SIGNED=1 PIESTRAK=0
 N=5 SIGNED=1 vectors: checked=32768 errors=0
 N=5 SIGNED=1 round trip done: total checked=65536 errors=0
 N=5 SIGNED=1 residue sweep done: total checked=98272 errors=0
 RESULT N=5 SIGNED=1 checked=98272 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 98us; walltime 0.102 s; speed 2.094 ms/s
-- Verilator: cpu 0.047 s on 1 threads; alloced 121 MB
+- Verilator: $finish at 98us; walltime 0.060 s; speed 2.498 ms/s
+- Verilator: cpu 0.039 s on 1 threads; alloced 121 MB
+--- N=6 SIGNED=1 PIESTRAK=0
 N=6 SIGNED=1 vectors: checked=262144 errors=0
 N=6 SIGNED=1 round trip done: total checked=524288 errors=0
 N=6 SIGNED=1 residue sweep done: total checked=786368 errors=0
 RESULT N=6 SIGNED=1 checked=786368 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 786us; walltime 0.682 s; speed 2.833 ms/s
-- Verilator: cpu 0.278 s on 1 threads; alloced 121 MB
+- Verilator: $finish at 786us; walltime 0.446 s; speed 2.504 ms/s
+- Verilator: cpu 0.314 s on 1 threads; alloced 121 MB
+--- N=7 SIGNED=1 PIESTRAK=0
 N=7 SIGNED=1 vectors: checked=2097152 errors=0
 N=7 SIGNED=1 round trip done: total checked=4194304 errors=0
 N=7 SIGNED=1 residue sweep done: total checked=6291328 errors=0
 RESULT N=7 SIGNED=1 checked=6291328 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 6ms; walltime 4.072 s; speed 2.853 ms/s
-- Verilator: cpu 2.206 s on 1 threads; alloced 121 MB
+- Verilator: $finish at 6ms; walltime 4.108 s; speed 2.282 ms/s
+- Verilator: cpu 2.756 s on 1 threads; alloced 121 MB
+--- N=8 SIGNED=1 PIESTRAK=0
 N=8 SIGNED=1 vectors: checked=1004402 errors=0
 N=8 SIGNED=1 round trip done: total checked=17781618 errors=0
 N=8 SIGNED=1 residue sweep done: total checked=34558578 errors=0
 RESULT N=8 SIGNED=1 checked=34558578 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 35ms; walltime 7.830 s; speed 5.308 ms/s
-- Verilator: cpu 6.511 s on 1 threads; alloced 121 MB
+- Verilator: $finish at 35ms; walltime 9.664 s; speed 4.016 ms/s
+- Verilator: cpu 8.605 s on 1 threads; alloced 121 MB
+--- N=9 SIGNED=1 PIESTRAK=0
 N=9 SIGNED=1 vectors: checked=1008754 errors=0
 RESULT N=9 SIGNED=1 checked=1008754 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 1ms; walltime 2.668 s; speed 989.495 us/s
-- Verilator: cpu 1.019 s on 1 threads; alloced 136 MB
+- Verilator: $finish at 1ms; walltime 1.822 s; speed 933.539 us/s
+- Verilator: cpu 1.081 s on 1 threads; alloced 136 MB
+--- N=10 SIGNED=1 PIESTRAK=0
 N=10 SIGNED=1 vectors: checked=1017458 errors=0
 RESULT N=10 SIGNED=1 checked=1017458 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 1ms; walltime 3.368 s; speed 831.615 us/s
-- Verilator: cpu 1.223 s on 1 threads; alloced 136 MB
+- Verilator: $finish at 1ms; walltime 2.512 s; speed 799.106 us/s
+- Verilator: cpu 1.273 s on 1 threads; alloced 136 MB
+--- N=4 SIGNED=0 PIESTRAK=0
 N=4 SIGNED=0 vectors: checked=4080 errors=0
 N=4 SIGNED=0 round trip done: total checked=8160 errors=0
 N=4 SIGNED=0 residue sweep done: total checked=12240 errors=0
 RESULT N=4 SIGNED=0 checked=12240 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 12us; walltime 0.027 s; speed 1.264 ms/s
-- Verilator: cpu 0.010 s on 1 threads; alloced 105 MB
+- Verilator: $finish at 12us; walltime 0.016 s; speed 1.431 ms/s
+- Verilator: cpu 0.009 s on 1 threads; alloced 105 MB
+--- N=5 SIGNED=0 PIESTRAK=0
 N=5 SIGNED=0 vectors: checked=32736 errors=0
 N=5 SIGNED=0 round trip done: total checked=65472 errors=0
 N=5 SIGNED=0 residue sweep done: total checked=98208 errors=0
 RESULT N=5 SIGNED=0 checked=98208 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 98us; walltime 0.097 s; speed 1.837 ms/s
-- Verilator: cpu 0.053 s on 1 threads; alloced 121 MB
+- Verilator: $finish at 98us; walltime 0.068 s; speed 2.070 ms/s
+- Verilator: cpu 0.047 s on 1 threads; alloced 121 MB
+--- N=6 SIGNED=0 PIESTRAK=0
 N=6 SIGNED=0 vectors: checked=262080 errors=0
 N=6 SIGNED=0 round trip done: total checked=524160 errors=0
 N=6 SIGNED=0 residue sweep done: total checked=786240 errors=0
 RESULT N=6 SIGNED=0 checked=786240 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 786us; walltime 0.611 s; speed 2.311 ms/s
-- Verilator: cpu 0.340 s on 1 threads; alloced 121 MB
+- Verilator: $finish at 786us; walltime 0.646 s; speed 1.948 ms/s
+- Verilator: cpu 0.404 s on 1 threads; alloced 121 MB
+--- N=7 SIGNED=0 PIESTRAK=0
 N=7 SIGNED=0 vectors: checked=2097024 errors=0
 N=7 SIGNED=0 round trip done: total checked=4194048 errors=0
 N=7 SIGNED=0 residue sweep done: total checked=6291072 errors=0
 RESULT N=7 SIGNED=0 checked=6291072 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 6ms; walltime 5.408 s; speed 2.216 ms/s
-- Verilator: cpu 2.839 s on 1 threads; alloced 121 MB
+- Verilator: $finish at 6ms; walltime 5.525 s; speed 1.772 ms/s
+- Verilator: cpu 3.549 s on 1 threads; alloced 121 MB
+--- N=8 SIGNED=0 PIESTRAK=0
 N=8 SIGNED=0 vectors: checked=1000140 errors=0
 N=8 SIGNED=0 round trip done: total checked=17777100 errors=0
 N=8 SIGNED=0 residue sweep done: total checked=34554060 errors=0
 RESULT N=8 SIGNED=0 checked=34554060 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 35ms; walltime 11.980 s; speed 3.341 ms/s
-- Verilator: cpu 10.341 s on 1 threads; alloced 121 MB
+- Verilator: $finish at 35ms; walltime 14.925 s; speed 2.456 ms/s
+- Verilator: cpu 14.069 s on 1 threads; alloced 121 MB
+--- N=9 SIGNED=0 PIESTRAK=0
 N=9 SIGNED=0 vectors: checked=1000140 errors=0
 RESULT N=9 SIGNED=0 checked=1000140 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 1ms; walltime 2.286 s; speed 980.457 us/s
-- Verilator: cpu 1.020 s on 1 threads; alloced 136 MB
+- Verilator: $finish at 1ms; walltime 2.498 s; speed 752.365 us/s
+- Verilator: cpu 1.329 s on 1 threads; alloced 136 MB
+--- N=10 SIGNED=0 PIESTRAK=0
 N=10 SIGNED=0 vectors: checked=1000140 errors=0
 RESULT N=10 SIGNED=0 checked=1000140 errors=0 PASS
-- tb_reverse.sv:151: Verilog $finish
+- tb_reverse.sv:157: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
-- Verilator: $finish at 1ms; walltime 2.599 s; speed 897.524 us/s
-- Verilator: cpu 1.114 s on 1 threads; alloced 136 MB
+- Verilator: $finish at 1ms; walltime 2.501 s; speed 729.229 us/s
+- Verilator: cpu 1.372 s on 1 threads; alloced 136 MB
+--- N=4 SIGNED=0 PIESTRAK=1
+N=4 SIGNED=0 vectors: checked=4080 errors=0
+N=4 SIGNED=0 round trip done: total checked=8160 errors=0
+N=4 SIGNED=0 residue sweep done: total checked=12240 errors=0
+RESULT N=4 SIGNED=0 checked=12240 errors=0 PASS
+- tb_reverse.sv:157: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
+- Verilator: $finish at 12us; walltime 0.014 s; speed 1.470 ms/s
+- Verilator: cpu 0.008 s on 1 threads; alloced 105 MB
+--- N=5 SIGNED=0 PIESTRAK=1
+N=5 SIGNED=0 vectors: checked=32736 errors=0
+N=5 SIGNED=0 round trip done: total checked=65472 errors=0
+N=5 SIGNED=0 residue sweep done: total checked=98208 errors=0
+RESULT N=5 SIGNED=0 checked=98208 errors=0 PASS
+- tb_reverse.sv:157: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
+- Verilator: $finish at 98us; walltime 0.079 s; speed 1.830 ms/s
+- Verilator: cpu 0.054 s on 1 threads; alloced 121 MB
+--- N=6 SIGNED=0 PIESTRAK=1
+N=6 SIGNED=0 vectors: checked=262080 errors=0
+N=6 SIGNED=0 round trip done: total checked=524160 errors=0
+N=6 SIGNED=0 residue sweep done: total checked=786240 errors=0
+RESULT N=6 SIGNED=0 checked=786240 errors=0 PASS
+- tb_reverse.sv:157: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
+- Verilator: $finish at 786us; walltime 0.648 s; speed 1.821 ms/s
+- Verilator: cpu 0.432 s on 1 threads; alloced 121 MB
+--- N=7 SIGNED=0 PIESTRAK=1
+N=7 SIGNED=0 vectors: checked=2097024 errors=0
+N=7 SIGNED=0 round trip done: total checked=4194048 errors=0
+N=7 SIGNED=0 residue sweep done: total checked=6291072 errors=0
+RESULT N=7 SIGNED=0 checked=6291072 errors=0 PASS
+- tb_reverse.sv:157: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
+- Verilator: $finish at 6ms; walltime 5.689 s; speed 1.706 ms/s
+- Verilator: cpu 3.688 s on 1 threads; alloced 121 MB
+--- N=8 SIGNED=0 PIESTRAK=1
+N=8 SIGNED=0 vectors: checked=1000140 errors=0
+N=8 SIGNED=0 round trip done: total checked=17777100 errors=0
+N=8 SIGNED=0 residue sweep done: total checked=34554060 errors=0
+RESULT N=8 SIGNED=0 checked=34554060 errors=0 PASS
+- tb_reverse.sv:157: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
+- Verilator: $finish at 35ms; walltime 13.914 s; speed 2.649 ms/s
+- Verilator: cpu 13.044 s on 1 threads; alloced 121 MB
+--- N=9 SIGNED=0 PIESTRAK=1
+N=9 SIGNED=0 vectors: checked=1000140 errors=0
+RESULT N=9 SIGNED=0 checked=1000140 errors=0 PASS
+- tb_reverse.sv:157: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
+- Verilator: $finish at 1ms; walltime 2.284 s; speed 768.630 us/s
+- Verilator: cpu 1.301 s on 1 threads; alloced 136 MB
+--- N=10 SIGNED=0 PIESTRAK=1
+N=10 SIGNED=0 vectors: checked=1000140 errors=0
+RESULT N=10 SIGNED=0 checked=1000140 errors=0 PASS
+- tb_reverse.sv:157: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.028 2024-08-21
+- Verilator: $finish at 1ms; walltime 2.543 s; speed 709.379 us/s
+- Verilator: cpu 1.410 s on 1 threads; alloced 136 MB
 OVERALL: PASS
