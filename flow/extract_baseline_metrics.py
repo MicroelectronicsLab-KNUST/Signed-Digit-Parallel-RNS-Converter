@@ -1,6 +1,7 @@
 """Collect per-N metrics of the Krstic et al. (2016) baseline from
-flow/runs/BASE_N_<N> (and BASED1_N_<N>, if present) into results/baseline_metrics.csv
-(and results/baseline_d1_metrics.csv). Same definitions as extract_metrics.py:
+flow/runs/BASE_N_<N> (and BASED1_N_<N>, SBASE_N_<N>, if present) into
+results/baseline_metrics.csv (and results/baseline_d1_metrics.csv,
+results/baseline_signed_metrics.csv). Same definitions as extract_metrics.py:
 delay = data arrival time of the worst path minus the 4 ns input delay. Run from
 the repository root after flow/sweep_baseline.py."""
 import csv
@@ -10,7 +11,8 @@ import re
 
 RUNS = "flow/runs"
 IO_DELAY = 4.0  # IO_DELAY_CONSTRAINT 20% of 20 ns (checked in resolved.json below)
-SETS = {"BASE_N_": "results/baseline_metrics.csv", "BASED1_N_": "results/baseline_d1_metrics.csv"}
+SETS = {"BASE_N_": "results/baseline_metrics.csv", "BASED1_N_": "results/baseline_d1_metrics.csv",
+        "SBASE_N_": "results/baseline_signed_metrics.csv"}
 
 
 def arrival(rpt):

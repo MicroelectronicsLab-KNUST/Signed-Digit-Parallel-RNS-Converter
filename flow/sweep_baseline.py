@@ -4,8 +4,9 @@ Same settings as config.json (the signed converter); only the design changes.
 Usage (from this folder):
     python sweep_baseline.py                  # baseline_krstic, all N in 4..10
     python sweep_baseline.py --d1 4 8         # baseline_krstic_d1 (d port exposed)
+    python sweep_baseline.py --signed         # baseline_krstic_signed (signed variant)
 Other non-numeric args are passed to openlane (e.g. --pdk-root ...).
-Results land in runs/BASE_N_<N>/ (or runs/BASED1_N_<N>/). Each run is pruned to
+Results land in runs/BASE_N_<N>/ (or runs/BASED1_N_<N>/, runs/SBASE_N_<N>/). Each run is pruned to
 final/, the post-PnR STA step, logs and resolved.json to save disk space.
 """
 import json
@@ -17,14 +18,17 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[1:]
 d1 = "--d1" in args
+signed = "--signed" in args
 ns = [int(a) for a in args if a.isdigit()] or list(range(4, 11))
-extra = [a for a in args if not a.isdigit() and a != "--d1"]
-prefix = "BASED1_N_" if d1 else "BASE_N_"
+extra = [a for a in args if not a.isdigit() and a not in ("--d1", "--signed")]
+prefix = "BASED1_N_" if d1 else "SBASE_N_" if signed else "BASE_N_"
 
 with open(os.path.join(HERE, "config_baseline.json")) as f:
     base = json.load(f)
 if d1:
     base["DESIGN_NAME"] = "baseline_krstic_d1"
+elif signed:
+    base["DESIGN_NAME"] = "baseline_krstic_signed"
 
 
 def prune(run):

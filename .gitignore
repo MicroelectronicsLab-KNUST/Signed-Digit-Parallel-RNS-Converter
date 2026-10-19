@@ -6,4 +6,5 @@ verif/vectors/
 verif/build/
 verif/build_n*.log
 verif/build_base_n*.log
+verif/build_sbase_n*.log
 __pycache__/

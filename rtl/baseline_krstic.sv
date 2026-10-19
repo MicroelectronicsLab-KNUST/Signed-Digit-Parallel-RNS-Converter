@@ -130,3 +130,103 @@ module baseline_krstic_d1 #(
         .x(input_num), .d(d), .x1(r_minus1), .x2(r0), .x3(r1)
     );
 endmodule
+
+// ---------------------------------------------------------------------------
+// Signed variant of the Krstic et al. encoder (not in their paper; added here so
+// that the comparison with forward_converter covers the same function).
+// A 3n-bit two's-complement word is X = U - s*2^3n, U its unsigned pattern and
+// s = x[3n-1]. Since <-2^3n> is -1 mod 2^n-1, 0 mod 2^n and +1 mod 2^n+1:
+//   mod 2^n-1: CPA carry-in becomes ~s (instead of 1): <S + C + 1 - s>, then the
+//              same decrementer. S + C >= 1 whenever s = 1, so no wrap below 0.
+//   mod 2^n  : unchanged, x2 = N0.
+//   mod 2^n+1: CPA carry-in becomes s: A = S + C + s, and the result is <A + 1>:
+//              a[n] = 1 -> A + 1 - (2^n+1) = a[n-1:0]
+//              a[n] = 0 -> A + 1 (an n-bit incrementer, result <= 2^n).
+// Correct and canonical for every 3n-bit input word.
+module krstic_signed_core #(
+    parameter integer N = 4
+) (
+    input  [3*N-1:0] x,
+    output [N-1:0]   x1,
+    output [N-1:0]   x2,
+    output [N:0]     x3
+);
+    wire [N-1:0] N0 = x[N-1:0];
+    wire [N-1:0] N1 = x[2*N-1:N];
+    wire [N-1:0] N2 = x[3*N-1:2*N];
+    wire         s  = x[3*N-1];
+
+    assign x2 = N0;
+
+    genvar i;
+
+    // ---------------- modulo 2^n - 1 ----------------
+    wire [N-1:0] s1, c1, cv1, y1;
+    wire [N:0]   k1, b1;
+    generate
+        for (i = 0; i < N; i = i + 1) begin : g_m1
+            assign s1[i] = N2[i] ^ N1[i] ^ N0[i];
+            assign c1[i] = (N2[i] & N1[i]) | (N2[i] & N0[i]) | (N1[i] & N0[i]);
+        end
+    endgenerate
+    assign cv1 = {c1[N-2:0], c1[N-1]};          // EAC
+    assign k1[0] = ~s;                           // signed: 1 - s
+    generate
+        for (i = 0; i < N; i = i + 1) begin : g_m1_cpa
+            assign y1[i]   = s1[i] ^ cv1[i] ^ k1[i];
+            assign k1[i+1] = (s1[i] & cv1[i]) | (s1[i] & k1[i]) | (cv1[i] & k1[i]);
+        end
+    endgenerate
+    assign b1[0] = ~k1[N];
+    generate
+        for (i = 0; i < N; i = i + 1) begin : g_m1_dec
+            assign x1[i] = y1[i] ^ b1[i];
+            if (i < N - 1) begin : g_bw
+                assign b1[i+1] = ~y1[i] & b1[i];
+            end
+        end
+    endgenerate
+    assign b1[N] = 1'b0;
+
+    // ---------------- modulo 2^n + 1 ----------------
+    wire [N-1:0] N1n = ~N1;
+    wire [N-1:0] s3, c3, cv3;
+    wire [N:0]   k3, a;
+    wire [N:0]   g;                              // incrementer carries, g[i] = &a[i-1:0]
+    generate
+        for (i = 0; i < N; i = i + 1) begin : g_p1
+            assign s3[i] = N2[i] ^ N1n[i] ^ N0[i];
+            assign c3[i] = (N2[i] & N1n[i]) | (N2[i] & N0[i]) | (N1n[i] & N0[i]);
+        end
+    endgenerate
+    assign cv3 = {c3[N-2:0], ~c3[N-1]};          // EAIC
+    assign k3[0] = s;                            // A = S + C + s = <X - 1> (diminished-1 of X)
+    generate
+        for (i = 0; i < N; i = i + 1) begin : g_p1_cpa
+            assign a[i]    = s3[i] ^ cv3[i] ^ k3[i];
+            assign k3[i+1] = (s3[i] & cv3[i]) | (s3[i] & k3[i]) | (cv3[i] & k3[i]);
+        end
+    endgenerate
+    assign a[N] = k3[N];
+    assign g[0] = 1'b1;
+    generate
+        for (i = 0; i < N; i = i + 1) begin : g_inc
+            assign g[i+1] = g[i] & a[i];
+            assign x3[i]  = a[i] ^ (g[i] & ~a[N]);  // a[N] = 1: pass a[N-1:0]
+        end
+    endgenerate
+    assign x3[N] = g[N] & ~a[N];
+endmodule
+
+module baseline_krstic_signed #(
+    parameter integer N = 4
+) (
+    input  signed [3*N-1:0] input_num,  // Signed 3n-bit input (same port as forward_converter)
+    output [N-1:0] r0,
+    output [N-1:0] r_minus1,
+    output [N:0]   r1
+);
+    krstic_signed_core #(.N(N)) u_core (
+        .x(input_num), .x1(r_minus1), .x2(r0), .x3(r1)
+    );
+endmodule
