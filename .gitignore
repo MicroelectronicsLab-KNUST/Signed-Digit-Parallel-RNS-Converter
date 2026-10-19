@@ -7,4 +7,5 @@ verif/build/
 verif/build_n*.log
 verif/build_base_n*.log
 verif/build_sbase_n*.log
+verif/build_rev_*.log
 __pycache__/
