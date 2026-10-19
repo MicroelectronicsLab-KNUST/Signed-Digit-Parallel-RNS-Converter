@@ -43,3 +43,22 @@ module reverse_piestrak #(
 
     assign x = {xs, r0};
 endmodule
+
+// Signed reference: Piestrak's unsigned converter followed by the usual sign
+// correction to the balanced range [-M/2, M/2-1]: if X >= M/2 then X - M.
+// Modulo 2^{3n}, -M = 2^n, so the correction increments the upper 2n bits.
+module reverse_piestrak_signed #(
+    parameter integer N = 4
+) (
+    input  [N-1:0]          r_minus1,
+    input  [N-1:0]          r0,
+    input  [N:0]            r1,
+    output signed [3*N-1:0] x
+);
+    localparam [3*N-1:0] HALF = (64'd1 << (3*N-1)) - (64'd1 << (N-1));   // M/2
+    wire [3*N-1:0] xu;
+    reverse_piestrak #(.N(N)) u (.r_minus1(r_minus1), .r0(r0), .r1(r1), .x(xu));
+    wire           neg = (xu >= HALF);
+    wire [2*N-1:0] hi  = xu[3*N-1:N] + {{(2*N-1){1'b0}}, neg};
+    assign x = {hi, xu[N-1:0]};
+endmodule

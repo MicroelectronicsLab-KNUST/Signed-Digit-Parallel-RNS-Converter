@@ -15,7 +15,8 @@ SETS = {"BASE_N_": "results/baseline_metrics.csv", "BASED1_N_": "results/baselin
         "SBASE_N_": "results/baseline_signed_metrics.csv",
         "REVS_N_": "results/reverse_signed_metrics.csv",
         "REVU_N_": "results/reverse_unsigned_metrics.csv",
-        "REVP_N_": "results/reverse_piestrak_metrics.csv"}
+        "REVP_N_": "results/reverse_piestrak_metrics.csv",
+        "REVPS_N_": "results/reverse_piestrak_signed_metrics.csv"}
 
 
 def arrival(rpt):

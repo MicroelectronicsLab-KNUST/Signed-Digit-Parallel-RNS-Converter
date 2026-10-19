@@ -1,5 +1,6 @@
 // Self-checking testbench for the digit-parallel reverse converters.
-//   SIGNED = 1: reverse_signed, forward partner forward_converter (signed input)
+//   SIGNED = 1: reverse_signed (PIESTRAK = 0) or reverse_piestrak_signed (PIESTRAK = 1),
+//               forward partner forward_converter (signed input)
 //   SIGNED = 0: reverse_gallaher_unsigned (PIESTRAK = 0) or reverse_piestrak
 //               (PIESTRAK = 1), forward partner baseline_krstic
 //  Phase 1: golden residues from ref_model.py -> reverse -> expected X.
@@ -39,7 +40,11 @@ module tb_reverse;
     wire [3*N-1:0] x_t;
 
     generate
-        if (SIGNED) begin : g_s
+        if (SIGNED && PIESTRAK) begin : g_ps
+            forward_converter #(.N(N)) fwd (.input_num(xin), .r0(f_r0), .r_minus1(f_rm1), .r1(f_r1));
+            reverse_piestrak_signed #(.N(N)) rev_rt (.r_minus1(f_rm1), .r0(f_r0), .r1(f_r1), .x(x_rt));
+            reverse_piestrak_signed #(.N(N)) rev_t  (.r_minus1(t_rm1), .r0(t_r0), .r1(t_r1), .x(x_t));
+        end else if (SIGNED) begin : g_s
             forward_converter #(.N(N)) fwd (.input_num(xin), .r0(f_r0), .r_minus1(f_rm1), .r1(f_r1));
             reverse_signed #(.N(N)) rev_rt (.r_minus1(f_rm1), .r0(f_r0), .r1(f_r1), .x(x_rt));
             reverse_signed #(.N(N)) rev_t  (.r_minus1(t_rm1), .r0(t_r0), .r1(t_r1), .x(x_t));

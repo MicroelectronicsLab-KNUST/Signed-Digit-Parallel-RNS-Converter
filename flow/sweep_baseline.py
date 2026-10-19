@@ -8,8 +8,9 @@ Usage (from this folder):
     python sweep_baseline.py --rev-signed     # reverse_signed (rtl/reverse_gallaher.sv)
     python sweep_baseline.py --rev-unsigned   # reverse_gallaher_unsigned
     python sweep_baseline.py --rev-piestrak   # reverse_piestrak (rtl/reverse_piestrak.sv)
+    python sweep_baseline.py --rev-piestrak-signed  # reverse_piestrak_signed (+ sign correction)
 Other non-numeric args are passed to openlane (e.g. --pdk-root ...).
-Results land in runs/BASE_N_<N>/ (or BASED1_, SBASE_, REVS_, REVU_, REVP_ prefixes). Each run is pruned to
+Results land in runs/BASE_N_<N>/ (or BASED1_, SBASE_, REVS_, REVU_, REVP_, REVPS_ prefixes). Each run is pruned to
 final/, the post-PnR STA step, logs and resolved.json to save disk space.
 """
 import json
@@ -26,6 +27,7 @@ VARIANTS = {  # flag: (DESIGN_NAME, RTL file, run-tag prefix)
     "--rev-signed": ("reverse_signed", "reverse_gallaher.sv", "REVS_N_"),
     "--rev-unsigned": ("reverse_gallaher_unsigned", "reverse_gallaher.sv", "REVU_N_"),
     "--rev-piestrak": ("reverse_piestrak", "reverse_piestrak.sv", "REVP_N_"),
+    "--rev-piestrak-signed": ("reverse_piestrak_signed", "reverse_piestrak.sv", "REVPS_N_"),
 }
 chosen = [a for a in args if a in VARIANTS]
 ns = [int(a) for a in args if a.isdigit()] or list(range(4, 11))

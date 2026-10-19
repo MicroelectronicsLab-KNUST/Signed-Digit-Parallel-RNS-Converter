@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Verify the reverse converters for n=4..10: reverse_signed, reverse_gallaher_unsigned
+# Verify the reverse converters for n=4..10: reverse_signed, reverse_piestrak_signed,
+# reverse_gallaher_unsigned
 # (rtl/reverse_gallaher.sv) and reverse_piestrak (rtl/reverse_piestrak.sv). Needs vectors/vec_n<N>.hex (gen_vectors.py) and vectors/base_n<N>.hex
 # (gen_vectors_baseline.py). Run inside verilator/verilator:v5.028 from the
 # repository root, as run.sh.
@@ -13,7 +14,7 @@ for f in ../rtl/reverse_gallaher.sv ../rtl/reverse_piestrak.sv ../rtl/forward_co
 done
 status=0
 # configurations: "SIGNED PIESTRAK"
-for cfg in "1 0" "0 0" "0 1"; do
+for cfg in "1 0" "1 1" "0 0" "0 1"; do
     set -- $cfg; s=$1; p=$2
     for n in $NS; do
         if [ $s -eq 1 ]; then FWD=../rtl/forward_converter.sv; VEC=vectors/vec_n$n; else FWD=../rtl/baseline_krstic.sv; VEC=vectors/base_n$n; fi
