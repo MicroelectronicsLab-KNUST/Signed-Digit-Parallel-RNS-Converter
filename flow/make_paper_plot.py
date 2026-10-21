@@ -32,10 +32,10 @@ def load(path):
 
 
 SERIES = [  # key, csv, legend label, colour, dashed, line width
-    ("S", "results/reverse_signed_metrics.csv", "S: signed, this work", "#2a78d6", False, 2.0),
-    ("PS", "results/reverse_piestrak_signed_metrics.csv", "PS: Piestrak + sign corr.", "#eb6834", False, 2.0),
-    ("G", "results/reverse_unsigned_metrics.csv", "G: Gallaher/Mohan, unsigned", "#1baf7a", True, 1.4),
-    ("P", "results/reverse_piestrak_metrics.csv", "P: Piestrak, unsigned", "#9a9892", True, 1.4),
+    ("S", "results/reverse_signed_metrics.csv", "S: signed, this work", "#2a78d6", False, 1.2),
+    ("PS", "results/reverse_piestrak_signed_metrics.csv", "PS: Piestrak + sign corr.", "#eb6834", False, 1.2),
+    ("G", "results/reverse_unsigned_metrics.csv", "G: Gallaher/Mohan, unsigned", "#1baf7a", True, 0.9),
+    ("P", "results/reverse_piestrak_metrics.csv", "P: Piestrak, unsigned", "#9a9892", True, 0.9),
 ]
 PANELS = [  # csv key, title, scale, ylim top, y ticks
     ("die_area_um2", r"Die area ($10^3\,\mu$m$^2$)", 1e-3, 17.5, [0, 5, 10, 15]),
