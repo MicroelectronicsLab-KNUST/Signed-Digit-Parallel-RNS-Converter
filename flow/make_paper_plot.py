@@ -1,7 +1,8 @@
 """Results figure of the paper (reverse converters versus n), from results/*.csv.
 
 Usage (from the repository root):
-    python flow/make_paper_plot.py <output.pdf>
+    python flow/make_paper_plot.py <output.pdf> [<preview.png>]
+The optional PNG is a 300 dpi preview (e.g. paper/figs_5_png/fig_results.png).
 2 x 2 small multiples (die area, delay tt, delay ss, power), sized for one IEEE
 column, one shared legend above. Plain lines, no markers:
   - hue = design: blue = this work (S), orange = Piestrak + sign correction (PS),
@@ -95,5 +96,6 @@ fig.legend(handles, [s[2] for s in SERIES], loc="upper center", ncol=2, frameon=
            bbox_to_anchor=(0.5, 1.0), handlelength=2.4, columnspacing=1.4, handletextpad=0.5,
            labelspacing=0.35)
 fig.savefig(out)
-fig.savefig(out.rsplit(".", 1)[0] + ".png", dpi=300)
+if len(sys.argv) > 2:
+    fig.savefig(sys.argv[2], dpi=300)
 print("wrote", out)
