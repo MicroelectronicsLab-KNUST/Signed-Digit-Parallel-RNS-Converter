@@ -1,19 +1,32 @@
 cff-version: 1.2.0
-message: "If you use this design, please cite it as below."
-title: "Signed Bit-Slicing Forward Converter for RNS {2^n-1, 2^n, 2^n+1}"
+message: "If you use this design, please cite the paper below."
+title: "RNS-Converter: signed forward and reverse converters for the RNS {2^n-1, 2^n, 2^n+1}"
 type: software
 authors:
-  - family-names: Boateng
-    given-names: Kwame Osei
-    affiliation: "Kwame Nkrumah University of Science and Technology"
   - family-names: Krapah
     given-names: Bless Elikem
+    affiliation: "Kwame Nkrumah University of Science and Technology"
+  - family-names: Boateng
+    given-names: Kwame Osei
     affiliation: "Kwame Nkrumah University of Science and Technology"
 repository-code: "https://github.com/MicroelectronicsLab-KNUST/RNS-Signed-Forward-Converter"
 keywords:
   - residue number system
+  - reverse converter
   - forward converter
   - signed integers
   - sky130
   - openlane
 license: Apache-2.0
+preferred-citation:
+  type: article
+  status: preprint
+  title: "A Signed Digit-Parallel Reverse Converter for the Residue Number System {2^n-1, 2^n, 2^n+1}"
+  authors:
+    - family-names: Krapah
+      given-names: Bless Elikem
+    - family-names: Boateng
+      given-names: Kwame Osei
+  institution:
+    name: "Kwame Nkrumah University of Science and Technology"
+  year: 2026

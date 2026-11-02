@@ -2,7 +2,7 @@
 
 Source code, physical-design flow and verification for the paper
 
-> K. O. Boateng and B. E. Krapah, "A Bit-Slicing Forward Converter for Signed Integers in the Residue Number System with Moduli Set {2^n−1, 2^n, 2^n+1}," Kwame Nkrumah University of Science and Technology (KNUST), 2026.
+> B. E. Krapah and K. O. Boateng, "A Signed Digit-Parallel Reverse Converter for the Residue Number System {2^n−1, 2^n, 2^n+1}," preprint, Kwame Nkrumah University of Science and Technology (KNUST), 2026.
 
 The converter maps a signed 3n-bit two's complement integer N to its residues
 (r₋₁, r₀, r₁) = (|N|₂ⁿ₋₁, |N|₂ⁿ, |N|₂ⁿ₊₁) with no separate sign-extension or offset stage.
@@ -78,5 +78,5 @@ See `CITATION.cff`. Until the paper is published, cite this repository.
 
 ## License
 
-Copyright 2026 Kwame Osei Boateng, Bless Elikem Krapah (KNUST).
+Copyright 2026 Bless Elikem Krapah, Kwame Osei Boateng (KNUST).
 Licensed under the Apache License, Version 2.0. See `LICENSE`.
