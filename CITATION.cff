@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this design, please cite the paper below."
-title: "RNS-Converter: signed forward and reverse converters for the RNS {2^n-1, 2^n, 2^n+1}"
+title: "A Signed Digit-Parallel Reverse Converter for the Residue Number System {2^n-1, 2^n, 2^n+1}: source code and results"
 type: software
 authors:
   - family-names: Krapah
