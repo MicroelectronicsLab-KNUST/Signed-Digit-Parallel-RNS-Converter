@@ -9,7 +9,7 @@ authors:
   - family-names: Boateng
     given-names: Kwame Osei
     affiliation: "Kwame Nkrumah University of Science and Technology"
-repository-code: "https://github.com/MicroelectronicsLab-KNUST/RNS-Signed-Forward-Converter"
+repository-code: "https://github.com/MicroelectronicsLab-KNUST/Signed-Digit-Parallel-RNS-Converter"
 keywords:
   - residue number system
   - reverse converter
