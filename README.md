@@ -113,7 +113,7 @@ On Windows, run the sweeps in the OpenLane container on a Docker volume, not on 
 
 ## Citation
 
-See `CITATION.cff`. The code is archived on Zenodo: https://doi.org/10.5281/zenodo.23894365. Until the paper is published, cite this archive.
+See `CITATION.cff`. The code is archived on Zenodo: https://doi.org/10.5281/zenodo.23894364. Until the paper is published, cite this archive.
 
 ## License
 
